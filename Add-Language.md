@@ -1,4 +1,4 @@
-# 🄯 How to Add a New Language
+# How to Add a New Language
 
 To support a new language in the app, follow the steps below.
 
