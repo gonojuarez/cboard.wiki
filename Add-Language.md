@@ -1,26 +1,53 @@
-# Add Language
-1) To add a new language.
-2)  go to :
-    -  `src/components/App/App.constants.js`.
-3)  Add the new language to the `APP_LANGS` array with iso code ISO 639-1 language code.
+# 🄯 How to Add a New Language
 
-4)  go to :
-    -  `src/components/Settings/Language/Language.messages.js`.
-5)  Add the new language following the snippet code:
+To support a new language in the app, follow the steps below.
+
+---
+
+### 1. Register the New Language in the App
+
+**File:** `src/components/App/App.constants.js`
+
 ```js
-/* two letter language code
-code:`en`
-LanguageName: english
-LanguageName1: English
-*/
+// Add the new BCP 47 language code (e.g., 'en-US', 'es-AR') to the APP_LANGS array
+const APP_LANGS = ["ar-SA", "be-BY", "bn-BD", "newLangCode"];
+```
 
-code: {
-    id: 'cboard.components.Settings.Language.LanguageName',
-    defaultMessage: 'LanguageName1'
-  },
-``` 
-6)  go to :
-src/translations/src/cboard.json
-7)  add this line: `"cboard.components.Settings.Language.LanguageName": "LanguageName1"`.
-8) open the command tool and write :`node ./scripts/crowdin-fetch-latest.js`
+---
 
+### 2. Define Language Labels for the UI
+
+**File:** `src/components/Settings/Language/Language.messages.js`
+
+```js
+/* Add this block for the new language */
+newLangCode: {
+  id: 'cboard.components.Settings.Language.LanguageName',
+  defaultMessage: 'LanguageName1'
+}
+```
+
+- Replace:
+  - `newLangCode` with the ISO 639-1 language code (e.g., `en-US`)
+  - `LanguageName1` with the user-visible name (e.g., `French`)
+
+---
+
+### 3. Add a Default Translation Entry
+
+**File:** `src/translations/src/cboard.json`
+
+```json
+"cboard.components.Settings.Language.LanguageName": "LanguageName1"
+```
+
+---
+
+### 4. Fetch Latest Translations from Crowdin
+
+```bash
+node ./scripts/crowdin-fetch-latest.js
+```
+
+> **Note:** You must have the `CROWDIN_API_KEY` set in your environment variables.  
+> If you don’t have access to it, please contact the project maintainer.
